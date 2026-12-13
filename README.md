@@ -48,7 +48,10 @@ Only **one** BLE central can own the brick at a time — disconnect any phone ap
 
 ## Web UI
 
-Three tabs (add your own screenshot to `docs/webui.png` and reference it here):
+Three tabs:
+
+<img src="pictures/mitu-web-page.png" width="420" alt="Drive tab: joystick, single motor, sound, telemetry">
+
 
 - **Drive** — differential drive: drag the joystick or hold the arrow buttons. Forward/back = both
   motors, left/right = one wheel forward, one back. Plus single-motor-by-angle and sound/volume.
@@ -56,6 +59,10 @@ Three tabs (add your own screenshot to `docs/webui.png` and reference it here):
 - **Dataflow** — LabVIEW-style nodes on a canvas; execution order is left → right.
 
 Both editors generate the same on-the-wire program and upload it; the robot then runs it on its own.
+
+| Blocks (Blockly-style) | Dataflow (LabVIEW-style) |
+|---|---|
+| ![Blocks editor](pictures/mibot-blocks.png) | ![Dataflow editor](pictures/mibot-dataflow.png) |
 
 ## How the protocol was recovered
 
