@@ -101,6 +101,10 @@ in principle, would have to change to revive it. **This is a description only, n
 
 Making the app usable again would therefore mean modifying the app package (skipping the login decision
 at start-up and adding the location permission to the manifest) and re-signing it with your own key.
+In principle, an AI coding agent with shell access and the Android build tools (for example Claude Code)
+can help with this: take the APK from your own phone (not from a download site), analyse it, apply the two
+changes and build and sign a new package. Expect several iterations rather than a one-click result, and you
+still have to uninstall the original app and install the new one yourself. Please read the next section first:
 
 **Why this repository does not do that, and why it is not recommended:**
 
