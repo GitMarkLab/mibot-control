@@ -86,6 +86,31 @@ Two independent angles, cross-checked:
 See [`docs/PROTOCOL.md`](docs/PROTOCOL.md) for the decoded frames (drive, single motor, sound,
 battery/telemetry, and the autonomous program format: start/wait/motor/music/end markers).
 
+## What about the official app?
+
+For completeness, this is why the official app (com.iqi.mirobotbuilder 1.5.0) stopped working and what,
+in principle, would have to change to revive it. **This is a description only, not a recommendation.**
+
+1. **Dead login.** The app only lets you in after a Xiaomi account login. It uses a login flow that
+   Xiaomi has retired; the server now rejects it, so the app never gets past the login screen.
+   The app remembers a successful login locally and on start-up decides from that local flag which
+   screen to show. The robot functions themselves do not need the server.
+2. **Bluetooth scan on newer Android.** The app targets a very old Android API and does not declare the
+   location permission. Since Android 10 a BLE scan without that permission returns no devices,
+   so the device list stays empty even when the robot is right next to the phone.
+
+Making the app usable again would therefore mean modifying the app package (skipping the login decision
+at start-up and adding the location permission to the manifest) and re-signing it with your own key.
+
+**Why this repository does not do that, and why it is not recommended:**
+
+- The app is Xiaomi's copyrighted software. Modifying it, and especially sharing a modified APK,
+  is not covered by its licence; whether a private modification for interoperability is allowed
+  depends on your country. (This is not legal advice.)
+- A re-signed APK from an unknown source is a security risk; you should never install one.
+- It is not needed: everything the robot can do is reachable through the documented BLE protocol,
+  which is what this project uses. No app binaries, patches or signing keys are included here.
+
 ## Files
 
 | File | What |
