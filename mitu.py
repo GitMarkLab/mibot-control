@@ -26,6 +26,9 @@ import dbus
 from dbus.mainloop.glib import DBusGMainLoop
 from gi.repository import GLib
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18n  # noqa: E402
+
 # Your brick's BLE address. Find it with: bluetoothctl -> scan le -> look for "Mibot".
 # Override without editing the file:  MITU_MAC=AA:BB:CC:DD:EE:FF python3 mitu.py ...
 MAC = os.environ.get("MITU_MAC", "AA:BB:CC:DD:EE:FF")   # placeholder: set MITU_MAC to your brick
@@ -70,7 +73,7 @@ class Mitu:
         t0 = time.time()
         while not self.prop("ServicesResolved"):
             if time.time() - t0 > 10:
-                sys.exit("services not resolved")
+                sys.exit(i18n.t("cli.services_timeout"))
             self.pump(0.2)
         rd = wr = None
         for p, ifs in objects().items():
@@ -87,7 +90,7 @@ class Mitu:
         self.rd_path = rd
         bus.add_signal_receiver(self._changed, "PropertiesChanged", PROPS, path=rd)
         self.rd.StartNotify()
-        print("connected, write flags:", self.flags)
+        print(i18n.t("cli.connected_flags"), self.flags)
 
     def prop(self, name):
         return bus.get_object("org.bluez", self.path).Get("org.bluez.Device1", name, dbus_interface=PROPS)
@@ -118,9 +121,27 @@ class Mitu:
         self.dev.Disconnect()
 
 
+def _extract_lang(args):
+    rest = []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a in ("--lang", "-l") and i + 1 < len(args):
+            i18n.set_lang(args[i + 1])
+            i += 2
+        elif a.startswith("--lang="):
+            i18n.set_lang(a.split("=", 1)[1])
+            i += 1
+        else:
+            rest.append(a)
+            i += 1
+    return rest
+
+
 def main(args):
+    args = _extract_lang(args)
     if not args:
-        print(__doc__)
+        print(i18n.t("cli.usage"))
         return
     m = Mitu()
     try:
@@ -172,7 +193,7 @@ def main(args):
                 m.pump(float(args[i]))
                 i += 1
             else:
-                print("unknown:", a)
+                print(i18n.t("cli.unknown_cmd"), a)
         m.pump(1.0)
     finally:
         try:

@@ -44,6 +44,8 @@ python3 mitu.py hs connect machine 1 cube 1 50 360 wait 3 machine 0
 python3 mitu_web.py 8107      # then open http://<this-host>:8107/
 ```
 
+Both tools support German, English, and French (`de`, `en`, `fr`) via `MITU_LANG=en`, `--lang fr`, your system `LANG`, or the language selector in the web UI header.
+
 Only **one** BLE central can own the brick at a time — disconnect any phone app first.
 
 ## Web UI
@@ -121,6 +123,7 @@ still have to uninstall the original app and install the new one yourself. Pleas
 |---|---|
 | `mitu.py` | CLI + reusable `Mitu` BLE class (BlueZ D-Bus) |
 | `mitu_web.py` | single-file web control server (:8107) |
+| `i18n.py`, `locales/` | DE / EN / FR translations for CLI, logs, and web UI |
 | `docs/PROTOCOL.md` | decoded BLE protocol |
 | `tools/parse_btsnoop.py` | decode a btsnoop_hci.log into Mibot frames |
 | `tools/disa.py` | small capstone disassembler for the app's `.so` |
