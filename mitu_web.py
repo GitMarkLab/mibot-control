@@ -447,7 +447,7 @@ function runBlocks(){if(!BL.length){alert('Keine Blöcke');return;}
 var NODES=[{id:0,type:'start',x:10,y:20},{id:1,type:'end',x:560,y:20}],NID=2;
 function addN(t,motor,fwd){var n={id:NID++,type:t,x:40+((NID*60)%420),y:90+((NID*40)%150)};
  if(t=='move'){n.motor=motor;n.fwd=fwd;n.speed=10;n.sec=2;}
- else if(t=='wait'){n.sec=1;}else if(t=='music'){n.id=parseInt(Object.values(SOUNDS)[0]||29);}
+ else if(t=='wait'){n.sec=1;}else if(t=='music'){n.sound=parseInt(Object.values(SOUNDS)[0]||29);}
  NODES.push(n);renderN();}
 function nodeLabel(n){
  if(n.type=='start')return '▶ Start';if(n.type=='end')return '⏹ Ende';
@@ -455,7 +455,7 @@ function nodeLabel(n){
    '<br>S<input type=number min=1 max=16 value='+n.speed+' oninput="setN('+n.id+',\'speed\',+this.value)"> '+
    '<input type=number min=0.1 step=0.1 value='+n.sec+' oninput="setN('+n.id+',\'sec\',+this.value)">s';
  if(n.type=='wait')return 'Warten<br><input type=number min=0.1 step=0.1 value='+n.sec+' oninput="setN('+n.id+',\'sec\',+this.value)">s';
- if(n.type=='music'){var s='Musik<br><select onchange="setN('+n.id+',\'id\',+this.value)">';for(var k in SOUNDS)s+='<option value='+SOUNDS[k]+(SOUNDS[k]==n.id?' selected':'')+'>'+k+'</option>';return s+'</select>';}
+ if(n.type=='music'){var s='Musik<br><select onchange="setN('+n.id+',\'sound\',+this.value)">';for(var k in SOUNDS)s+='<option value='+SOUNDS[k]+(SOUNDS[k]==n.sound?' selected':'')+'>'+k+'</option>';return s+'</select>';}
 }
 function setN(id,k,v){var n=NODES.find(x=>x.id==id);if(n)n[k]=v;}
 function renderN(){var cv=document.getElementById('canvas');
@@ -479,7 +479,7 @@ function drawWires(){var o=ordered(),s='';for(var i=0;i<o.length-1;i++){
 function runFlow(){var o=ordered().filter(n=>n.type!='start'&&n.type!='end');
  if(!o.length){alert('Keine Knoten');return;}
  var steps=o.map(function(n){if(n.type=='move')return{t:'move',motor:n.motor,fwd:n.fwd,speed:n.speed,sec:n.sec};
-   if(n.type=='wait')return{t:'wait',sec:n.sec};return{t:'music',id:n.id};});
+   if(n.type=='wait')return{t:'wait',sec:n.sec};return{t:'music',id:n.sound};});
  fetch('/api/program',{method:'POST',body:JSON.stringify({steps:steps})}).then(r=>r.json()).then(show);}
 
 c('status');setInterval(()=>c('status'),1500);
