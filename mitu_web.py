@@ -188,13 +188,13 @@ def upload_program(steps):
     frames = build_program(steps)
     n = len(frames)
     connect()
-    write(mitu.frame(1, 5, 0, [0x0C]), 0.3)
-    write(mitu.frame(1, 3, 0, [1, 2, 7, 1, 0, 0, 0, n]), 0.15)
+    write(mitu.frame(1, 5, 0, [0x0C]), 0.3, typ="request")
+    write(mitu.frame(1, 3, 0, [1, 2, 7, 1, 0, 0, 0, n]), 0.15, typ="request")
     for f in frames:
-        write(f, 0.12)
-    write(mitu.frame(1, 3, 1, [1, 2, 7, 1, 0, 0, 0, n]), 0.15)
-    write(mitu.frame(1, 3, 0, [1, 2, 8, 1, 0, 0, 0, 0]), 0.15)
-    write(mitu.frame(1, 3, 1, [1, 2, 8, 1, 0, 0, 0, 0]), 0.15)
+        write(f, 0.12, typ="request")
+    write(mitu.frame(1, 3, 1, [1, 2, 7, 1, 0, 0, 0, n]), 0.15, typ="request")
+    write(mitu.frame(1, 3, 0, [1, 2, 8, 1, 0, 0, 0, 0]), 0.15, typ="request")
+    write(mitu.frame(1, 3, 1, [1, 2, 8, 1, 0, 0, 0, 0]), 0.15, typ="request")
     log("Programm hochgeladen (%d Schritte)" % len(steps))
 
 
