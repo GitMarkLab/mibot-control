@@ -26,7 +26,7 @@ import mitu  # noqa: E402
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8107
 
-SOUNDS = {"Doorbell": 0x1d, "Roar (Dino)": 0x19, "Sound 0x15": 0x15,
+SOUNDS = {"Doorbell": 0x1d, "Roar (Dino)": 0x19, "Machine gun fire": 0x15,
           "Sound 0x21": 0x21, "Sound 0x10": 0x10}
 
 state = {"m": None, "log": [], "mode": None, "acks": {}, "batt": None,
